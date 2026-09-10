@@ -31,6 +31,18 @@ PDF와 design 원본·자격 증명은 업로드하지 않습니다. 페이지�
 ## 변경 로그
 
 <details>
+<summary>2026-09-10 17:19 KST | 경로 링크 정리 및 공통 애니메이션 | 최종 확정</summary>
+
+- 확정: 네 내부 페이지의 경로 링크 제거. 스크롤 페이드·상승, 메뉴 펼침, 페이지 전환 모션 적용. 상단·하단은 페이지 전환에서 제외하고 본문 전환은 약 0.7초로 조정.
+- 변경: about/contact/products/technology.html, style.css, main.js, architecture.md.
+- 검증: 네 페이지 로컬 HTTP 200 및 경로 링크 제거 확인, JavaScript 문법·Git 공백 검사. 사용자가 localhost:8001에서 검토 후 공개 반영 확정.
+- 제한: 페이지 전환은 네이티브 View Transition 지원 브라우저에 적용. 모션 줄이기 설정 지원.
+- 공개 반영: 이 로그를 포함한 커밋을 main에 push하며 실제 공개 응답을 별도로 확인.
+
+</details>
+
+
+<details>
 <summary>2026-09-10 17:05 KST | 메뉴 및 하단 연락처 개선 | 최종 확정</summary>
 
 - 확정 내용: 상단 v 버튼 제거 및 호버 하위 메뉴, 모든 페이지 하단 이미지 로고 통일, 이메일 jude.kim@indurax.net 적용, 이메일 오른쪽 전화번호와 전화 아이콘 배치 및 주변 글꼴 통일.

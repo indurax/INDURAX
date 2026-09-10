@@ -22,3 +22,29 @@
 
 /* Hover navigation: full submenus remain available in the mobile menu. */
 @media(max-width:850px){.main-nav .submenu{display:block;width:100%}}
+
+/* Shared motion: opacity + a small upward movement, without layout changes. */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1);--motion-duration:480ms}
+@keyframes indurax-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.motion-pending{opacity:0;transform:translateY(16px)}
+.motion-visible{animation:indurax-enter var(--motion-duration) var(--motion-ease) both}
+.page-heading,.hero-copy,.hero-visual{animation:indurax-enter var(--motion-duration) var(--motion-ease) both}
+@media(min-width:851px){
+ .main-nav .submenu{display:block;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity 220ms var(--motion-ease),transform 220ms var(--motion-ease),visibility 220ms}
+ .main-nav .nav-item.is-open .submenu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+}
+/* Native cross-document transitions preserve links, history and anchor navigation. */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-header}.site-footer{view-transition-name:site-footer}
+::view-transition-group(site-header),::view-transition-group(site-footer){animation:none}
+::view-transition-old(site-header),::view-transition-old(site-footer){animation:none;opacity:0}
+::view-transition-new(site-header),::view-transition-new(site-footer){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){animation:indurax-page-out 300ms ease both}
+::view-transition-new(root){animation:indurax-enter 620ms var(--motion-ease) 100ms both}
+@keyframes indurax-page-out{to{opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .motion-pending,.motion-visible,.page-heading,.hero-copy,.hero-visual{opacity:1;transform:none;animation:none}
+ .main-nav .submenu{transition:none;transform:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+}

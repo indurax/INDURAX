@@ -103,4 +103,31 @@
     }, {rootMargin: "-110px 0px -55% 0px", threshold: 0});
     document.querySelectorAll(".doc-section[id]").forEach(section => observer.observe(section));
   }
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reducedMotion.matches && "IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("motion-pending");
+        entry.target.classList.add("motion-visible");
+        reveal.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+    document.querySelectorAll("main > section:not(.hero), .doc-section > *, .footer-top").forEach(element => {
+      if (element.getBoundingClientRect().top < window.innerHeight) return;
+      element.classList.add("motion-pending");
+      reveal.observe(element);
+    });
+    const showAll = () => {
+      reveal.disconnect();
+      document.querySelectorAll(".motion-pending").forEach(element => element.classList.remove("motion-pending"));
+    };
+    reducedMotion.addEventListener("change", showAll);
+    document.addEventListener("focusin", event => {
+      const pending = event.target.closest(".motion-pending");
+      if (pending) { pending.classList.remove("motion-pending"); reveal.unobserve(pending); }
+    });
+    window.addEventListener("beforeprint", showAll);
+    window.addEventListener("pageshow", event => { if (event.persisted) showAll(); });
+  }
 })();

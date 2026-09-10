@@ -29,7 +29,7 @@
 ## 공통 요소와 동기화
 - 상단: .site-header → .header-inner → a.brand. 모든 6개 페이지가 `assets/images/rogo.png` 사용.
 - 상단 메뉴와 하위 메뉴는 각 HTML에 중복 포함. 공통 변경 요청이면 404까지 동기화한다.
-- 하단 .site-footer의 로고는 별도 텍스트 워드마크. 상단만 요청한 경우 하단까지 바꾸지 않는다.
+- 하단 .site-footer의 로고는 상단과 동일한 assets/images/rogo.png 이미지다.
 - 내부 페이지 .side-nav와 .doc-section의 앵커를 함께 관리한다.
 - 홈 APPLICATIONS와 기술 #applications는 동일한 네 이미지·이름·설명을 사용한다. 홈은 링크 카드, 기술은 article 카드이며 좁은 본문에서 2열, 모바일에서 1열이다.
 - 전화: 010-7744-3925 / tel:+821077443925. HTML별 중복 포함.
@@ -82,3 +82,12 @@ app-concept.png는 이전 합본 이미지로 남아 있다. 현재 카드에는
 - 모든 HTML 페이지와 404의 하단 brand는 상단과 동일한 assets/images/rogo.png 및 크기 설정을 사용한다. 기존 텍스트 wordmark를 대체한다.
 
 - 하단 전화번호는 footer-bottom의 이메일 오른쪽에 `전화번호 010-7744-3925 ☎`로 표시하며 tel 링크를 유지한다. 저작권 반응형 스타일은 footer-copyright 클래스로 지정한다.
+
+- 회사 소개·핵심 기술·기술 제품·문의 페이지의 page-heading에는 경로 링크(breadcrumb)를 표시하지 않는다. 영문 소제목과 h1 제목은 유지한다.
+
+## 공통 모션
+- style.css의 Shared motion 및 main.js의 IntersectionObserver: 스크롤 시 16px 상승·페이드인, 480ms. 이미 보이는 본문은 숨기지 않는다.
+- 데스크톱 하위 메뉴는 220ms 페이드·이동. 네이티브 cross-document View Transition 지원 브라우저는 페이지 이동 시 페이드 전환, 미지원 브라우저는 기본 링크 이동과 도착 제목 등장 모션.
+- prefers-reduced-motion, 키보드 포커스, 인쇄 및 뒤로가기 복원을 지원한다. 레이아웃 치수는 변경하지 않는다.
+
+- 페이지 전환에서 site-header/site-footer는 별도 view-transition-name으로 분리하고 애니메이션 없이 표시한다. 본문 퇴장 300ms, 등장 620ms(100ms 지연)로 여유 있게 전환한다.
