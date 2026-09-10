@@ -19,7 +19,7 @@
 | public/contact.html | 문의: #consultation 장비·기술 상담, #investment 투자·협력 |
 | public/404.html | 존재하지 않는 페이지 안내 |
 | public/assets/css/style.css | 공통 색상·레이아웃·반응형 스타일 |
-| public/assets/js/config.js | window.INDURAX_CONFIG.email. 현재 빈 값. 주소를 입력하면 문의·하단 이메일 링크 활성화 |
+| public/assets/js/config.js | window.INDURAX_CONFIG.email. jude.kim@indurax.net. 문의·하단에서 mailto 이메일 링크로 표시 |
 | public/assets/js/main.js | 모바일 메뉴, 하위 메뉴, Escape·바깥 클릭, 연도, 이메일, 페이지 목차 활성 상태 |
 | public/_headers | Cloudflare 정적 응답 헤더 |
 | public/robots.txt | 검색 크롤러 허용 설정 |
@@ -71,3 +71,14 @@ app-concept.png는 이전 합본 이미지로 남아 있다. 현재 카드에는
 - GitHub push와 공개 배포 성공은 별개. push 후 원격 SHA를 확인하고, 도구 접근 가능 시 Cloudflare 배포 결과와 공개 응답을 확인한다. 접근할 수 없으면 배포 미확인이라고 명시한다.
 - 네임서버: marlowe.ns.cloudflare.com / syeef.ns.cloudflare.com (사용자 설정 당시). 도메인·DNS·유료 플랜을 일반 페이지 수정의 일부로 바꾸지 않는다.
 - .gitignore는 루트 PDF, design/, .env 계열 등을 제외한다. git add . 대신 승인된 변경 파일을 명시한다.
+
+## 상단 하위 메뉴 동작 (2026-09-10)
+- 별도 v 버튼 제거. 데스크톱은 nav-item pointerenter로 열고 pointerleave로 닫는다. 하위 메뉴로 이동해도 같은 부모 영역이라 선택 가능.
+- 상위 링크 클릭은 해당 페이지로 이동. 키보드 포커스/ArrowDown으로 하위 메뉴 접근, Escape로 닫기.
+- 850px 이하 모바일은 메뉴 버튼을 열면 하위 항목을 함께 표시. 큰 터치 화면에서는 첫 탭으로 하위 메뉴를 펼친다.
+- 제어 대상은 상위 a의 aria-controls / aria-expanded이며 main.js에서 상태 동기화.
+
+## 하단 로고 (2026-09-10)
+- 모든 HTML 페이지와 404의 하단 brand는 상단과 동일한 assets/images/rogo.png 및 크기 설정을 사용한다. 기존 텍스트 wordmark를 대체한다.
+
+- 하단 전화번호는 footer-bottom의 이메일 오른쪽에 `전화번호 010-7744-3925 ☎`로 표시하며 tel 링크를 유지한다. 저작권 반응형 스타일은 footer-copyright 클래스로 지정한다.

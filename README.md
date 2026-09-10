@@ -25,10 +25,21 @@ architecture.md 확인 → 대상 파일 수정 → localhost 검토 → 사용�
 
 현재 사용자 설정 화면의 연결 대상은 Cloudflare Workers indurax / GitHub main입니다. 로컬 저장만으로는 배포되지 않습니다. push 후 빌드·배포 성공이 필요합니다. 구체적인 확인 사항은 architecture.md를 참조하세요.
 
-이메일은 public/assets/js/config.js의 email 값을 수정합니다. 현재 빈 값은 준비 중으로 표시됩니다.
+이메일은 public/assets/js/config.js의 email 값을 수정합니다. 현재 주소는 jude.kim@indurax.net입니다.
 PDF와 design 원본·자격 증명은 업로드하지 않습니다. 페이지에는 사용자가 공개를 요청한 특허출원 두 건만 요약합니다.
 
 ## 변경 로그
+
+<details>
+<summary>2026-09-10 17:05 KST | 메뉴 및 하단 연락처 개선 | 최종 확정</summary>
+
+- 확정 내용: 상단 v 버튼 제거 및 호버 하위 메뉴, 모든 페이지 하단 이미지 로고 통일, 이메일 jude.kim@indurax.net 적용, 이메일 오른쪽 전화번호와 전화 아이콘 배치 및 주변 글꼴 통일.
+- 변경 파일: public의 6개 HTML, assets/css/style.css, assets/js/main.js, assets/js/config.js, architecture.md.
+- 검증: JavaScript 문법 및 git diff 공백 검사 통과. 로컬 페이지·이미지 HTTP 200, 키보드 하위 메뉴 열기 및 페이지 이동 확인. 사용자 localhost:8001 검토 후 최종 확정.
+- 공개 반영: 이 기록을 포함한 커밋을 main에 push. 실제 배포 결과는 Cloudflare 및 공개 사이트에서 확인.
+
+</details>
+
 
 <details>
 <summary>2026-09-10 | INDURAX_WebDev 작업 체계 작성 | 로컬 작성</summary>

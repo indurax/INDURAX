@@ -1,13 +1,20 @@
 (() => {
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
+  const desktop = window.matchMedia("(min-width: 851px)");
   const items = [...document.querySelectorAll(".nav-item")];
+  function setOpen(item, open) {
+    item.classList.toggle("is-open", open);
+    if (item.querySelector(".submenu")) {
+      item.querySelector(":scope > a").setAttribute("aria-expanded", String(!desktop.matches || open));
+    }
+  }
   function closeSubmenus(except) {
-    items.forEach(item => {
-      if (item === except) return;
-      item.classList.remove("is-open");
-      item.querySelector(".submenu-toggle")?.setAttribute("aria-expanded", "false");
-    });
+    items.forEach(item => { if (item !== except) setOpen(item, false); });
+  }
+  function openItem(item) {
+    closeSubmenus(item);
+    setOpen(item, true);
   }
   function closeMenu() {
     nav?.classList.remove("is-open");
@@ -18,25 +25,57 @@
     const open = menuButton.getAttribute("aria-expanded") !== "true";
     nav.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", String(open));
-    if (!open) closeSubmenus();
+    closeSubmenus();
   });
-  items.forEach(item => item.querySelector(".submenu-toggle")?.addEventListener("click", () => {
-    const open = !item.classList.contains("is-open");
-    closeSubmenus(item);
-    item.classList.toggle("is-open", open);
-    item.querySelector(".submenu-toggle").setAttribute("aria-expanded", String(open));
-  }));
+  items.forEach(item => {
+    const link = item.querySelector(":scope > a");
+    const sub = item.querySelector(".submenu");
+    if (!sub) return;
+    item.addEventListener("pointerenter", event => {
+      if (desktop.matches && event.pointerType !== "touch") openItem(item);
+    });
+    item.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "touch") setOpen(item, false);
+    });
+    item.addEventListener("focusin", () => openItem(item));
+    item.addEventListener("focusout", event => {
+      if (!item.contains(event.relatedTarget)) setOpen(item, false);
+    });
+    link.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        openItem(item);
+        sub.querySelector("a")?.focus();
+      }
+    });
+    let touchWasOpen = false;
+    link.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") touchWasOpen = item.classList.contains("is-open");
+    });
+    link.addEventListener("click", event => {
+      if (desktop.matches && event.pointerType === "touch" && !touchWasOpen) {
+        event.preventDefault();
+        event.stopPropagation();
+        openItem(item);
+      }
+    });
+  });
   document.addEventListener("click", event => {
-    if (!event.target.closest(".site-header")) closeMenu();
-    else if (event.target.closest(".main-nav a")) closeMenu();
+    if (!event.target.closest(".site-header") || event.target.closest(".main-nav a")) closeMenu();
   });
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    const openSub = document.querySelector(".nav-item.is-open .submenu-toggle");
-    if (openSub) { closeSubmenus(); openSub.focus(); }
-    else if (nav?.classList.contains("is-open")) { closeMenu(); menuButton.focus(); }
+    const item = document.activeElement.closest(".nav-item");
+    if (desktop.matches && item?.querySelector(".submenu")) {
+      item.querySelector(":scope > a").focus();
+      closeSubmenus();
+    } else {
+      closeMenu();
+      if (!desktop.matches) menuButton?.focus();
+    }
   });
-  window.matchMedia("(min-width: 851px)").addEventListener("change", closeMenu);
+  desktop.addEventListener("change", closeMenu);
+  closeSubmenus();
   document.querySelectorAll("[data-year]").forEach(el => { el.textContent = String(new Date().getFullYear()); });
   const email = window.INDURAX_CONFIG?.email?.trim();
   if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
