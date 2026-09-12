@@ -31,6 +31,17 @@ PDF와 design 원본·자격 증명은 업로드하지 않습니다. 페이지�
 ## 변경 로그
 
 <details>
+<summary>2026-09-12 21:24 KST | 개발 중 제품 사진 통일 | 최종 확정</summary>
+
+- 확정: 기술 제품 01 개발 중 장비 사진을 홈과 동일한 semi-consept.png로 교체하고 원본 크기 속성을 갱신.
+- 변경 파일: public/products.html, architecture.md.
+- 검증: localhost:8001/products.html#development 및 이미지 HTTP 200, 이미지 참조 확인, 사용자 로컬 검토 및 공개 반영 확정.
+- 공개 반영: 이 로그를 포함한 커밋을 main에 push하며 공개 사이트 응답을 별도로 확인.
+
+</details>
+
+
+<details>
 <summary>2026-09-10 17:19 KST | 경로 링크 정리 및 공통 애니메이션 | 최종 확정</summary>
 
 - 확정: 네 내부 페이지의 경로 링크 제거. 스크롤 페이드·상승, 메뉴 펼침, 페이지 전환 모션 적용. 상단·하단은 페이지 전환에서 제외하고 본문 전환은 약 0.7초로 조정.

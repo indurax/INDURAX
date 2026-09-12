@@ -91,3 +91,5 @@ app-concept.png는 이전 합본 이미지로 남아 있다. 현재 카드에는
 - prefers-reduced-motion, 키보드 포커스, 인쇄 및 뒤로가기 복원을 지원한다. 레이아웃 치수는 변경하지 않는다.
 
 - 페이지 전환에서 site-header/site-footer는 별도 view-transition-name으로 분리하고 애니메이션 없이 표시한다. 본문 퇴장 300ms, 등장 620ms(100ms 지연)로 여유 있게 전환한다.
+
+- 기술 제품 #development 장비 사진은 홈과 동일한 assets/images/semi-consept.png (1197×1314)를 사용한다.
