@@ -31,6 +31,16 @@ PDF와 design 원본·자격 증명은 업로드하지 않습니다. 페이지�
 ## 변경 로그
 
 <details>
+<summary>2026-12-07 | Refine shortcut chevrons | Final</summary>
+
+- Applied narrow, rounded right chevrons to 26 links and cards across six pages.
+- Verified all six pages and the stylesheet over local HTTP and checked the home page at desktop and mobile widths.
+- Approved for publication by the user.
+
+</details>
+
+
+<details>
 <summary>2026-09-12 21:24 KST | 개발 중 제품 사진 통일 | 최종 확정</summary>
 
 - 확정: 기술 제품 01 개발 중 장비 사진을 홈과 동일한 semi-consept.png로 교체하고 원본 크기 속성을 갱신.
