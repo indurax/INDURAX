@@ -26,9 +26,18 @@ architecture.md 확인 → 대상 파일 수정 → localhost 검토 → 사용�
 현재 사용자 설정 화면의 연결 대상은 Cloudflare Workers indurax / GitHub main입니다. 로컬 저장만으로는 배포되지 않습니다. push 후 빌드·배포 성공이 필요합니다. 구체적인 확인 사항은 architecture.md를 참조하세요.
 
 이메일은 public/assets/js/config.js의 email 값을 수정합니다. 현재 주소는 jude.kim@indurax.net입니다.
-PDF와 design 원본·자격 증명은 업로드하지 않습니다. 페이지에는 사용자가 공개를 요청한 특허출원 두 건만 요약합니다.
+PDF와 design 원본·자격 증명은 업로드하지 않습니다. 페이지에는 사용자가 공개를 요청한 특허출원 네 건을 요약합니다.
 
 ## 변경 로그
+
+<details>
+<summary>2026-12-10 | 신규 특허출원 두 건 추가 | 최종 확정</summary>
+
+- 변경: 핵심 기술의 핵심 특허에 저열이력 Cu-to-Cu 접합 시스템 및 방법(10-2026-0212753), 선택적 접합층을 갖는 파워반도체 모듈의 유도가열 접합 방법 및 시스템(10-2026-0203741)을 특허출원으로 추가.
+- 검증: 로컬 HTTP 200 및 특허 카드 네 건 확인, 사용자 검토 및 공개 반영 확정.
+
+</details>
+
 
 <details>
 <summary>2026-12-07 | Refine shortcut chevrons | Final</summary>
